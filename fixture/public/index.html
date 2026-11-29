@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Taskboard</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 640px; background: #fff; color: #111; }
+    li { padding: .4rem 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Taskboard</h1>
+  <form id="add"><input id="title" placeholder="New todo"> <button>Add</button></form>
+  <ul id="list"></ul>
+  <script>
+    async function load() {
+      const todos = await (await fetch('/api/todos')).json();
+      document.getElementById('list').innerHTML = todos.map((t) => '<li>' + t.title + '</li>').join('');
+    }
+    document.getElementById('add').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await fetch('/api/todos', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: document.getElementById('title').value }) });
+      load();
+    });
+    load();
+  </script>
+</body>
+</html>

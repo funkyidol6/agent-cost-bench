@@ -1,0 +1,4 @@
+results/my-results.json
+node_modules/
+*.key
+.env
